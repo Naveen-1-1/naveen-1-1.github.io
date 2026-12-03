@@ -317,14 +317,14 @@
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           const counter = entry.target;
-          const target = counter.textContent;
-          const targetNum = parseInt(target.replace(/[^0-9]/g, ''));
-          const suffix = target.replace(/[0-9]/g, '');
-          
-          if (!isNaN(targetNum)) {
-            animateCounter(counter, targetNum, suffix, 2000);
-            observer.unobserve(counter);
+          // Split e.g. "<10 ms", "7.5×", "3+" into prefix, number and suffix
+          const match = counter.textContent.trim().match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
+
+          if (match) {
+            const decimals = (match[2].split('.')[1] || '').length;
+            animateCounter(counter, parseFloat(match[2]), match[1], match[3], decimals, 2000);
           }
+          observer.unobserve(counter);
         }
       });
     }, {
@@ -334,17 +334,17 @@
     counters.forEach(counter => observer.observe(counter));
   }
 
-  function animateCounter(element, target, suffix, duration) {
+  function animateCounter(element, target, prefix, suffix, decimals, duration) {
     let start = 0;
     const increment = target / (duration / 16);
-    
+
     const timer = setInterval(() => {
       start += increment;
       if (start >= target) {
-        element.textContent = target + suffix;
+        element.textContent = prefix + target.toFixed(decimals) + suffix;
         clearInterval(timer);
       } else {
-        element.textContent = Math.floor(start) + suffix;
+        element.textContent = prefix + start.toFixed(decimals) + suffix;
       }
     }, 16);
   }
@@ -373,7 +373,8 @@
   // ADD HOVER EFFECT TO CARDS
   // ============================================
   function addCardTilt() {
-    const cards = document.querySelectorAll('.portfolio-card, .skill-category, .resume-item');
+    // Experience cards are long text blocks, so they don't tilt
+    const cards = document.querySelectorAll('.portfolio-card');
     
     cards.forEach(card => {
       card.addEventListener('mouseenter', function() {

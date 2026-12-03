@@ -2049,3 +2049,635 @@ textarea.form-control {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+/* ============================================
+   PORTFOLIO REFRESH (2026)
+   ============================================ */
+
+/* Hero role line */
+.hero-role {
+    font-size: 20px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+    margin-bottom: 18px;
+    letter-spacing: 0.2px;
+}
+
+/* Experience cards */
+.experience-list .resume-item {
+    padding: 26px;
+}
+
+.experience-list .resume-item ul {
+    padding-left: 16px;
+}
+
+.resume-item ul li strong {
+    color: var(--color-text-dark);
+}
+
+.resume-item ul li .metric {
+    color: var(--color-primary);
+}
+
+.resume-summary {
+    color: var(--color-text-light);
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.resume-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+}
+
+.resume-tags span {
+    padding: 4px 10px;
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.gpa {
+    color: var(--color-success);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.coursework {
+    color: var(--color-text);
+    font-size: 13.5px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Skills: wider labels for longer category names */
+.skill-category-label {
+    width: 210px;
+    min-width: 210px;
+}
+
+@media (max-width: 768px) {
+    .skill-category-label {
+        width: auto;
+        min-width: auto;
+    }
+
+    .hero-role {
+        font-size: 16px;
+    }
+
+    .experience-list .resume-item {
+        padding: 20px;
+    }
+}
+
+/* Project covers: headline metric instead of a stock image */
+.project-cover {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+    color: white;
+    overflow: hidden;
+}
+
+.project-cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+}
+
+.cover-icon {
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    transition: var(--transition-base);
+}
+
+.portfolio-card:hover .cover-icon {
+    transform: scale(1.08);
+    background: rgba(255, 255, 255, 0.24);
+}
+
+.cover-metric {
+    position: relative;
+    font-family: var(--font-heading);
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.cover-label {
+    position: relative;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0.92;
+    margin-top: 4px;
+}
+
+.cover-blue { background: linear-gradient(135deg, #0550AE 0%, #0969DA 55%, #54A3FF 100%); }
+.cover-green { background: linear-gradient(135deg, #116329 0%, #1F883D 55%, #2DA44E 100%); }
+.cover-purple { background: linear-gradient(135deg, #512A97 0%, #8250DF 55%, #A475F9 100%); }
+.cover-orange { background: linear-gradient(135deg, #953800 0%, #BC4C00 55%, #E16F24 100%); }
+.cover-teal { background: linear-gradient(135deg, #0B5563 0%, #1B7C83 55%, #3192AA 100%); }
+.cover-pink { background: linear-gradient(135deg, #99286E 0%, #BF3989 55%, #DB61A2 100%); }
+
+/* Always-visible repo link (works on touch screens too) */
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.project-link:hover {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+}
+
+@media (max-width: 576px) {
+    .cover-metric {
+        font-size: 28px;
+    }
+}
+
+/* ============================================
+   COMPACT LAYOUT (shorter scroll)
+   ============================================ */
+
+/* Contact: one compact card instead of a full-screen block */
+.contact.section {
+    padding: 70px 0;
+}
+
+.contact-compact {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.contact-card {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+}
+
+.contact-chip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--color-bg-alt);
+    border-radius: 12px;
+    color: var(--color-text);
+    min-width: 0;
+    transition: var(--transition-base);
+}
+
+a.contact-chip:hover {
+    color: var(--color-text);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.contact-chip > i {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    color: var(--color-primary);
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.chip-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--color-text-light);
+}
+
+.chip-value {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    overflow-wrap: anywhere;
+}
+
+.contact-social {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.contact-social a {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 12px;
+    color: var(--color-text);
+    font-size: 20px;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-base);
+}
+
+.contact-social a:hover {
+    background: var(--gradient-primary);
+    color: white;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 992px) {
+    .contact-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Skills: tighter rows */
+.skills-wrapper {
+    padding: 24px;
+}
+
+.skill-row {
+    gap: 16px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+}
+
+.skill-tags {
+    gap: 6px;
+}
+
+.skill-tag {
+    padding: 5px 12px;
+}
+
+/* Phones: compact project covers, one-line filters, wider experience text */
+@media (max-width: 768px) {
+    .skill-row {
+        gap: 10px;
+    }
+
+    .portfolio-filters {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 4px 2px 8px;
+        margin-bottom: 24px;
+        scrollbar-width: none;
+    }
+
+    .portfolio-filters::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filter-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    .project-cover {
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        grid-template-rows: auto auto;
+        column-gap: 14px;
+        align-content: center;
+        aspect-ratio: auto;
+        padding: 18px 20px;
+    }
+
+    .cover-icon {
+        position: static;
+        grid-row: 1 / span 2;
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+    }
+
+    .cover-metric {
+        font-size: 24px;
+    }
+
+    .cover-label {
+        margin-top: 2px;
+    }
+
+    .portfolio-info {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .experience-list .resume-icon {
+        display: none;
+    }
+
+    .experience-list .resume-item {
+        padding: 18px;
+    }
+}
+
+/* Give the email chip room so the address stays on one line */
+.contact-card {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.chip-value {
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 992px) {
+    .contact-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Contact: stacked vertically, compact width */
+.contact-card {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+/* Skills: two columns of categories on wide screens */
+@media (min-width: 992px) {
+    .skills-wrapper {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 36px;
+    }
+
+    .skills-wrapper .skill-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .skills-wrapper .skill-row:nth-last-child(-n + 2) {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .skills-wrapper .skill-category-label {
+        width: auto;
+        min-width: auto;
+        position: relative;
+    }
+}
+
+/* Projects: slim cover band on every screen size */
+.project-cover {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 14px;
+    align-content: center;
+    aspect-ratio: auto;
+    padding: 18px 20px;
+}
+
+.cover-icon {
+    position: static;
+    grid-row: 1 / span 2;
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+}
+
+.cover-metric {
+    font-size: 26px;
+}
+
+.cover-label {
+    margin-top: 2px;
+}
+
+.portfolio-info {
+    padding: 20px;
+}
+
+.portfolio-info h4 {
+    font-size: 18px;
+}
+
+.portfolio-info p {
+    margin-bottom: 12px;
+}
+
+.project-link {
+    margin-top: 12px;
+}
+
+/* Keep skill pills their natural height (don't stretch to fill a taller neighbour row) */
+.skill-tags {
+    flex: 0 1 auto;
+    align-items: flex-start;
+    align-content: flex-start;
+}
+
+/* ============================================
+   READABILITY PASS: less empty space, smaller headings, larger body text
+   ============================================ */
+:root {
+    --section-padding: 64px 0;
+}
+
+.contact.section {
+    padding: var(--section-padding);
+}
+
+.section-header {
+    margin-bottom: 36px;
+}
+
+.section-title {
+    font-size: 34px;
+}
+
+.hero-title {
+    font-size: 60px;
+}
+
+/* Body text people actually read */
+.resume-item ul li {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.resume-item ul li::before {
+    top: 9px;
+}
+
+.resume-summary {
+    font-size: 15px;
+}
+
+.coursework {
+    font-size: 14.5px;
+}
+
+.portfolio-info p {
+    font-size: 15px;
+}
+
+.skill-tag {
+    font-size: 13px;
+}
+
+.resume-tags span,
+.portfolio-tags span {
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --section-padding: 48px 0;
+    }
+
+    .section-title {
+        font-size: 30px;
+    }
+
+    .hero-title {
+        font-size: 42px;
+    }
+
+    .skill-tag {
+        font-size: 12.5px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-title {
+        font-size: 36px;
+    }
+}
+
+/* Tighter gaps between sections (alternating backgrounds already separate them) */
+:root {
+    --section-padding: 48px 0;
+}
+
+.section-header {
+    margin-bottom: 28px;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --section-padding: 40px 0;
+    }
+}
+
+/* ============================================
+   TYPE SCALE: 12 · 13 · 15 · 18 · 22 · 28 · 36 · 48 · 60
+   ============================================ */
+
+/* 36: section titles */
+.section-title { font-size: 36px; }
+
+/* 28: hero "I build..." line, project cover numbers */
+.hero-subtitle { font-size: 28px; }
+.cover-metric { font-size: 28px; }
+
+/* 22: subsection headings, footer name */
+.resume-section-title { font-size: 22px; }
+.resume-section-title i { font-size: 22px; }
+.footer-info h3 { font-size: 22px; }
+
+/* 18: card titles, hero supporting lines, sidebar name */
+.resume-item h4,
+.portfolio-info h4,
+.hero-description,
+.greeting,
+.hero-role,
+.profile-info .name { font-size: 18px; }
+
+/* 15: all body text */
+.resume-item ul li,
+.resume-summary,
+.coursework,
+.portfolio-info p,
+.cert-item span,
+.section-description,
+.chip-value,
+.navmenu a,
+.btn-primary,
+.btn-secondary,
+.project-link,
+.skill-category-label span { font-size: 15px; }
+
+/* 13: meta text, pills, tags, small controls */
+.company,
+.institution,
+.location,
+.gpa,
+.skill-tag,
+.resume-tags span,
+.portfolio-tags span,
+.cover-label,
+.profile-info .role,
+.filter-btn,
+.stat-label,
+.footer-info p,
+.footer-links a,
+.footer-bottom p { font-size: 13px; }
+
+/* 12: uppercase labels and date pills */
+.section-label,
+.portfolio-category,
+.chip-label,
+.resume-item h5,
+.scroll-text { font-size: 12px; }
+
+/* Phones step down one level for the large sizes */
+@media (max-width: 768px) {
+    .section-title { font-size: 28px; }
+    .hero-subtitle { font-size: 22px; }
+    .hero-role { font-size: 15px; }
+}
+
+@media (max-width: 576px) {
+    .hero-subtitle { font-size: 18px; }
+    .cover-metric { font-size: 22px; }
+}
